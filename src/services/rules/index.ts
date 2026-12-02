@@ -689,13 +689,13 @@ export async function validateNetwork(
   const masterSpeed = (masterNode?.data.speed || '1G') as '1G' | '100M';
   const hasClassA = hasClassADevices(nodes, edges);
   
-  // MXコントローラでマルチキャストモードの場合は即座にエラーを返す
-  if (masterDeviceId && (masterDeviceId.startsWith('MXR') || masterDeviceId.startsWith('MXF')) && communicationMode === 'multicast') {
+  // MX-Fでマルチキャストモードの場合は即座にエラーを返す
+  if (masterDeviceId?.startsWith('MXF') && communicationMode === 'multicast') {
     results.push({
       id: nanoid(),
       severity: 'error',
       status: 'DENY',
-      message: 'MXコントローラはマルチキャストモードに対応していません',
+      message: 'MX-Fはマルチキャストモードに対応していません',
       nodeIds: [masterNode.id],
       edgeIds: [],
       details: '',

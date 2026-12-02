@@ -72,7 +72,7 @@ for (const testCase of testCasesData.testCases) {
   });
 }
 
-test.describe('MX-R firmware local station support', () => {
+test.describe('MX-R configuration support', () => {
   const models = ['MXR300-16', 'MXR300-32', 'MXR300-64', 'MXR500-128', 'MXR500-256'];
 
   function unit(
@@ -112,6 +112,66 @@ test.describe('MX-R firmware local station support', () => {
       targetHandle: 'port1_in'
     }
   ];
+
+  test('MX-R multicast allows valid Class B connections at both speeds and checks cycle settings', async ({
+    page
+  }) => {
+    await page.goto('/');
+    const validateMulticast = (nodes: Node<FlowNodeData>[]): Promise<NetworkValidationResult> =>
+      page.evaluate(
+        async ({ nodes, edges }) => {
+          const modulePath = '/src/services/rules/index.ts';
+          const { validateNetwork } = await import(modulePath);
+          return validateNetwork(nodes, edges, 'multicast');
+        },
+        { nodes, edges }
+      );
+
+    const ethernet: Node<FlowNodeData> = {
+      id: 'local',
+      position: { x: 350, y: 150 },
+      data: { label: 'Ethernet device', stationType: 'ethernet-device', speed: '1G' }
+    };
+
+    for (const model of models) {
+      const master = unit('master', model, 'master', 8);
+      const result1G = await validateMulticast([master, ethernet]);
+      expect(result1G.valid, `${model} at 1G`).toBe(true);
+
+      const local = unit('local', 'RJ71GN11-T2', 'local', 30);
+      master.data.speed = '100M';
+      local.data.speed = '100M';
+      local.data.cycleSetting = 'BASIC';
+      const result100M = await validateMulticast([master, local]);
+      expect(result100M.valid, `${model} at 100M`).toBe(true);
+
+      local.data.cycleSetting = 'LOW';
+      const invalid = await validateMulticast([master, local]);
+      expect(invalid.valid, `${model} at 100M with a slow cycle`).toBe(false);
+      expect(invalid.results).toContainEqual(
+        expect.objectContaining({ status: 'DENY', details: expect.stringContaining('通信周期設定') })
+      );
+    }
+  });
+
+  test('MX-F still rejects multicast mode', async ({ page }) => {
+    await page.goto('/');
+    const result: NetworkValidationResult = await page.evaluate(
+      async ({ nodes, edges }) => {
+        const modulePath = '/src/services/rules/index.ts';
+        const { validateNetwork } = await import(modulePath);
+        return validateNetwork(nodes, edges, 'multicast');
+      },
+      { nodes: [unit('master', 'MXF100-8-N32', 'master', 8), unit('local', 'MR-J5-G', 'remote', 8)], edges }
+    );
+    expect(result.valid).toBe(false);
+    expect(result.results).toContainEqual(
+      expect.objectContaining({
+        status: 'DENY',
+        message: 'MX-Fはマルチキャストモードに対応していません'
+      })
+    );
+  });
 
   for (const model of models) {
     for (const role of ['master', 'local'] as const) {
