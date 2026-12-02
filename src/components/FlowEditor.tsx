@@ -37,6 +37,7 @@ import { generateAutoLayout, detectTopology } from '../utils/autoLayout';
 import { getMaxStations } from '../utils/maxStationsDict';
 import { getDefaultPortCount, getOpticalPortInfo } from '../utils/portCountDict';
 import { getPortType } from '../utils/portTypeDict';
+import { isMXR } from '../utils/mxrSupport';
 
 // ヘルパー関数: マスタ・ローカル対応機器かどうか判定
 const canBeMasterOrLocal = (deviceTypeDetailNormalized?: string) => {
@@ -323,11 +324,13 @@ export default function FlowEditor() {
     const hasMaster = (nodes as Node[]).some(n => (n.data as any)?.stationType === 'master');
     
     // 機器タイプの判定（優先順位: マスタ専用 > 汎用 > ネットワーク > CSP）
-    const isMasterOnlyDevice = 'deviceTypeDetailNormalized' in device && device.deviceTypeDetailNormalized === 'マスタ局専用ユニット';
+    const isMxR = isMXR(device.modelName || device.label || device.id);
+    const isMasterOnlyDevice = 'deviceTypeDetailNormalized' in device
+      && device.deviceTypeDetailNormalized === 'マスタ局専用ユニット' && !isMxR;
     const isGenericDevice = 'ports' in device; // 汎用機器判定
     const isNetworkDevice = 'stationType' in device && !isMasterOnlyDevice && !isGenericDevice; // ネットワーク機器判定
     const isCspDevice = !isMasterOnlyDevice && !isGenericDevice && !isNetworkDevice; // CSP機器判定
-    const isLocalUnit = isCspDevice && canBeMasterOrLocal(device.deviceTypeDetailNormalized);
+    const isLocalUnit = isCspDevice && (canBeMasterOrLocal(device.deviceTypeDetailNormalized) || isMxR);
     const isGenericMaster = isGenericDevice && device.stationType === 'master';
     
     // マスタ局専用機器または汎用マスタ局で既にマスタ局がある場合は入れ替え確認
@@ -486,12 +489,13 @@ export default function FlowEditor() {
         });
       } else if (isCspDevice) {
         // CSPデバイス
-        const dev = device as CspDeviceSummary;
+        const dev = device as CspDeviceSummary & { label?: string };
+        const modelName = dev.modelName || dev.label || dev.id;
         
         // device-defaults.json からデフォルト値を取得（クラスもここから取得）
         const deviceDefaults = isMaster 
-          ? getMasterDevice(dev.modelName)
-          : getLocalRemoteDevice(dev.modelName);
+          ? getMasterDevice(modelName)
+          : getLocalRemoteDevice(modelName) || (isMxR ? getMasterDevice(modelName) : null);
         
         // device-defaults.json からクラスを取得（CSPではなくJSONを優先）
         const initialClass = deviceDefaults?.defaultClass || dev.classDefault || dev.class || 'A';
@@ -509,24 +513,27 @@ export default function FlowEditor() {
         }
         
         let initialSpeed: '100M' | '1G' = '1G';
-        if (dev.speedOptions && dev.speedOptions.length) {
-          if (dev.speedOptions.includes('1G')) initialSpeed = '1G';
-          if (!dev.speedOptions.includes('1G') && dev.speedOptions.includes('100M')) initialSpeed = '100M';
-          if (dev.speedOptions.length === 1) initialSpeed = dev.speedOptions[0];
+        const speedOptions = dev.speedOptions ?? deviceDefaults?.speedOptions.filter(
+          (speed): speed is '100M' | '1G' => speed === '100M' || speed === '1G'
+        );
+        if (speedOptions && speedOptions.length) {
+          if (speedOptions.includes('1G')) initialSpeed = '1G';
+          if (!speedOptions.includes('1G') && speedOptions.includes('100M')) initialSpeed = '100M';
+          if (speedOptions.length === 1) initialSpeed = speedOptions[0];
         }
         
-        const opticalPortInfo = getOpticalPortInfo(dev.modelName);
+        const opticalPortInfo = getOpticalPortInfo(modelName);
         const nodeData: any = {
-          label: dev.modelName,
-          modelName: dev.modelName,
-          portType: getPortType(dev.modelName),
+          label: modelName,
+          modelName,
+          portType: getPortType(modelName),
           supportsOpticalPorts: opticalPortInfo.supportsOpticalPorts,
           defaultPortType: opticalPortInfo.defaultPortType,
           imageUrl: baseUrl + dev.image,
           deviceClass: initialClass,
           deviceClassOptions: deviceClassOptions,
           speed: initialSpeed,
-          deviceSpeedOptions: dev.speedOptions,
+          deviceSpeedOptions: speedOptions,
           isMaster,
           stationType,
           stationNumber,
@@ -544,7 +551,7 @@ export default function FlowEditor() {
         
         // マスタ局の場合は最大接続局数を設定
         if (isMaster) {
-          nodeData.maxStations = getMaxStations(dev.modelName);
+          nodeData.maxStations = getMaxStations(modelName);
         }
         
         // device-defaults.json の値をマージ
@@ -553,7 +560,7 @@ export default function FlowEditor() {
           nodeData.firmwareVersion = fwVersion && fwVersion !== '' ? Number(fwVersion) : undefined;
           const hwVersion = deviceDefaults.hardwareVersion;
           nodeData.hardwareVersion = hwVersion && hwVersion !== '' ? Number(hwVersion) : undefined;
-          nodeData.protocolVersion = getDefaultProtocolVersion(dev.modelName);
+          nodeData.protocolVersion = getDefaultProtocolVersion(modelName);
           nodeData.supportsMulticastFilter = deviceDefaults.supportsMulticastFilter;
           nodeData.isRingCapable = deviceDefaults.isRingCapable;
           nodeData.cyclicDataBytes = deviceDefaults.cyclicDataBytes;
@@ -1893,7 +1900,7 @@ export default function FlowEditor() {
               
               // 既存のマスタ局をチェック
               const currentMaster = (nodes as Node[]).find(n => (n.data as any)?.stationType === 'master');
-              if (currentMaster) {
+              if (currentMaster && !isMXR(masterDev.label || masterDev.id)) {
                 // ポート種別チェック
                 const currentMasterData = currentMaster.data as any;
                 const oldPortType = currentMasterData.portType || getPortType(currentMasterData.modelName) || 'ethernet';
@@ -2202,7 +2209,8 @@ export default function FlowEditor() {
                             // マスタ局が存在する場合は確認ダイアログを表示
                             // 旧マスタがマスタ局専用機器の場合は削除モード、それ以外は降格モード
                             const currentMasterData = currentMaster.data as any;
-                            const isCurrentMasterOnly = currentMasterData?.deviceTypeDetailNormalized === 'マスタ局専用ユニット';
+                            const isCurrentMasterOnly = currentMasterData?.deviceTypeDetailNormalized === 'マスタ局専用ユニット'
+                              && !isMXR(currentMasterData?.modelName || currentMasterData?.label);
                             
                             setPromoteToMasterConfirm({ 
                               nodeId, 
@@ -2248,7 +2256,8 @@ export default function FlowEditor() {
                     // マスタ専用機器（MXコントローラ・モーションユニット）の場合は複製メニューを非表示
                     const node = (nodes as Node[]).find(n => n.id === contextMenu?.nodeId);
                     const deviceTypeDetail = (node?.data as any)?.deviceTypeDetailNormalized;
-                    const isMasterOnly = deviceTypeDetail === 'マスタ局専用ユニット';
+                    const isMasterOnly = deviceTypeDetail === 'マスタ局専用ユニット'
+                      && !isMXR(node?.data?.modelName || node?.data?.label);
                     
                     if (isMasterOnly) {
                       return null;

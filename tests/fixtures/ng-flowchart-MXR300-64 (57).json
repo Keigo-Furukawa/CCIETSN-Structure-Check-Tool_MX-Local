@@ -5,6 +5,7 @@
       "data": {
         "label": "MXR300-64",
         "modelName": "MXR300-64",
+        "firmwareVersion": 7,
         "deviceClass": "B",
         "speed": "1G",
         "imageUrl": "./devices/MXR300-64.bmp",

@@ -26,6 +26,7 @@ export type StationType =
 
 export interface FlowNodeData {
   label: string;
+  modelName?: string;
   deviceClass?: 'A' | 'B';
   speed?: SpeedValue; // Mixed のとき個別指定。グローバルモード時も保持されるが無視。
   isMaster?: boolean; // マスタ局フラグ（ネットワーク内に1台のみ）

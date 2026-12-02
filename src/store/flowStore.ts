@@ -8,6 +8,7 @@ import { CommunicationMode, FlowSerializable, HistoryState, SpeedValue } from '.
 import { getMaxStations } from '../utils/maxStationsDict';
 import { getDefaultPortCount, getOpticalPortInfo } from '../utils/portCountDict';
 import { getPortType } from '../utils/portTypeDict';
+import { isMXR } from '../utils/mxrSupport';
 import { 
   getDefaultClass, 
   canChangeClass, 
@@ -187,7 +188,8 @@ export const useFlowStore = create<FlowStore>((set, get) => {
         ].includes(deviceTypeDetailNormalized);
         
         // マスタ局専用機器の判定
-        const isMasterOnlyDevice = deviceTypeDetailNormalized === 'マスタ局専用ユニット';
+        const isMxR = isMXR(device.modelName);
+        const isMasterOnlyDevice = deviceTypeDetailNormalized === 'マスタ局専用ユニット' && !isMxR;
         
         if (isNetworkDevice) {
           // ネットワーク機器の場合
@@ -259,7 +261,8 @@ export const useFlowStore = create<FlowStore>((set, get) => {
           if (!isGenericDevice) {
             const isMasterLocalCapable = device.deviceTypeDetailNormalized === 'マスタ・ローカルユニット' 
               || device.deviceTypeDetailNormalized === 'ネットワークインタフェースボード'
-              || device.deviceTypeDetailNormalized === '汎用ローカルユニット';
+              || device.deviceTypeDetailNormalized === '汎用ローカルユニット'
+              || isMxR;
             stationType = isMasterLocalCapable ? 'local' : 'remote';
           } else {
             // 汎用機器: label から stationType を決定
@@ -272,11 +275,12 @@ export const useFlowStore = create<FlowStore>((set, get) => {
             }
           }
           // 速度初期値: 両対応なら 1G、片方のみならそれ、1G 非対応なら 100M。
-          if (device.speedOptions && device.speedOptions.length) {
-            deviceSpeedOptions = device.speedOptions;
-            if (device.speedOptions.includes('1G')) initialSpeed = '1G';
-            if (!device.speedOptions.includes('1G') && device.speedOptions.includes('100M')) initialSpeed = '100M';
-            if (device.speedOptions.length === 1) initialSpeed = device.speedOptions[0];
+          const speedOptions: SpeedValue[] | undefined = device.speedOptions ?? (isMxR ? ['100M', '1G'] : undefined);
+          if (speedOptions && speedOptions.length) {
+            deviceSpeedOptions = speedOptions;
+            if (speedOptions.includes('1G')) initialSpeed = '1G';
+            if (!speedOptions.includes('1G') && speedOptions.includes('100M')) initialSpeed = '100M';
+            if (speedOptions.length === 1) initialSpeed = speedOptions[0];
           }
         }
         

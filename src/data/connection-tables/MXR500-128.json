@@ -40,15 +40,21 @@
             {
               "from": "local-B-1G",
               "to": "remote-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_VIA_SWITCH_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"低速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": "LOW"
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "remote-B-1G",
@@ -101,15 +107,12 @@
             {
               "from": "local-B-1G",
               "to": "ethernet-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ],
-              "footnotes": []
+              "status": "ALLOW_VIA_SWITCH_PENDING",
+              "switches": [
+                "S",
+                "H",
+                "N"
+              ]
             },
             {
               "from": "remote-B-1G",
@@ -153,114 +156,6 @@
             },
             {
               "from": "master-B-1G",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "master-B-1G",
-              "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "local-B-1G",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "local-B-1G",
-              "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "local-B-100M",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "remote-B-1G",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "remote-B-1G",
-              "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "remote-B-100M",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "master-B-100M",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "master-B-1G",
               "to": "ethernet-1G",
               "status": "ALLOW_PENDING",
               "switches": [
@@ -274,15 +169,14 @@
             {
               "from": "local-B-1G",
               "to": "ethernet-1G",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S",
+                "H",
+                "N"
+              ],
               "footnotes": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
+              "conditions": []
             },
             {
               "from": "remote-B-1G",
@@ -303,18 +197,6 @@
               "switches": [],
               "footnotes": [],
               "conditions": []
-            },
-            {
-              "from": "local-B-1G",
-              "to": "remote-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
             }
           ]
         }
@@ -502,15 +384,21 @@
             {
               "from": "local-B-1G",
               "to": "remote-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_VIA_SWITCH_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"低速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": "LOW"
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "remote-B-1G",
@@ -603,28 +491,31 @@
             {
               "from": "local-B-1G",
               "to": "remote-A-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ],
-              "footnotes": []
+              "status": "ALLOW",
+              "switches": [
+                "S",
+                "H"
+              ]
             },
             {
               "from": "local-B-1G",
               "to": "remote-A-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_VIA_SWITCH_PENDING",
+              "switches": [
+                "S",
+                "H"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"低速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": "LOW"
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "remote-B-1G",
@@ -726,18 +617,6 @@
             },
             {
               "from": "master-B-1G",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "master-B-1G",
               "to": "ethernet-1G",
               "status": "ALLOW_PENDING",
               "switches": [
@@ -762,63 +641,27 @@
             },
             {
               "from": "local-B-1G",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "local-B-1G",
-              "to": "remote-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "local-B-1G",
               "to": "ethernet-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S",
+                "H",
+                "N"
+              ],
+              "footnotes": [],
+              "conditions": []
             },
             {
               "from": "local-B-1G",
               "to": "ethernet-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "remote-B-1G",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
+              "status": "ALLOW_VIA_SWITCH_PENDING",
+              "switches": [
+                "S",
+                "H",
+                "N"
+              ],
+              "footnotes": [],
+              "conditions": []
             },
             {
               "from": "remote-B-1G",
@@ -1229,15 +1072,24 @@
             {
               "from": "master-B-100M",
               "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"基本周期\"または\"中速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": [
+                      "BASIC",
+                      "MID"
+                    ]
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "master-B-100M",
@@ -1264,41 +1116,68 @@
             {
               "from": "local-B-100M",
               "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"基本周期\"または\"中速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": [
+                      "BASIC",
+                      "MID"
+                    ]
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "local-B-100M",
               "to": "remote-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"基本周期\"または\"中速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": [
+                      "BASIC",
+                      "MID"
+                    ]
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "remote-B-100M",
               "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"基本周期\"または\"中速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": [
+                      "BASIC",
+                      "MID"
+                    ]
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "remote-B-100M",
@@ -1340,78 +1219,6 @@
                 "S",
                 "H",
                 "N"
-              ]
-            },
-            {
-              "from": "master-B-1G",
-              "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "local-B-1G",
-              "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "local-B-100M",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "remote-B-1G",
-              "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "remote-B-100M",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "master-B-100M",
-              "to": "local-B-1G",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
               ]
             },
             {
@@ -1429,14 +1236,14 @@
             {
               "from": "local-B-100M",
               "to": "ethernet-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
+              "status": "ALLOW",
+              "switches": [
+                "S",
+                "H",
+                "N"
+              ],
+              "footnotes": [],
+              "conditions": []
             },
             {
               "from": "remote-B-100M",
@@ -1605,15 +1412,24 @@
             {
               "from": "master-B-100M",
               "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"基本周期\"または\"中速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": [
+                      "BASIC",
+                      "MID"
+                    ]
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "master-B-100M",
@@ -1640,41 +1456,68 @@
             {
               "from": "local-B-100M",
               "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"基本周期\"または\"中速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": [
+                      "BASIC",
+                      "MID"
+                    ]
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "local-B-100M",
               "to": "remote-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"基本周期\"または\"中速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": [
+                      "BASIC",
+                      "MID"
+                    ]
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "remote-B-100M",
               "to": "local-B-100M",
-              "status": "DENY",
-              "switches": [],
+              "status": "ALLOW_PENDING",
+              "switches": [
+                "S"
+              ],
               "conditions": [
                 {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
+                  "type": "cycleSetting",
+                  "description": "通信速度100Mbpsのデバイス局に対して、\"通信周期設定\"を\"基本周期\"または\"中速\"に設定してください。",
+                  "check": {
+                    "targetDevices": "100MbpsRemote",
+                    "parameter": "cycleSetting",
+                    "requiredValue": [
+                      "BASIC",
+                      "MID"
+                    ]
+                  }
                 }
-              ],
-              "footnotes": []
+              ]
             },
             {
               "from": "remote-B-100M",
@@ -1732,27 +1575,15 @@
             },
             {
               "from": "local-B-100M",
-              "to": "remote-A-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
-            },
-            {
-              "from": "local-B-100M",
               "to": "ethernet-100M",
-              "status": "DENY",
-              "switches": [],
-              "conditions": [
-                {
-                  "type": "notSupported",
-                  "description": "MX-Rモデルはローカル局を接続できません"
-                }
-              ]
+              "status": "ALLOW",
+              "switches": [
+                "S",
+                "H",
+                "N"
+              ],
+              "footnotes": [],
+              "conditions": []
             },
             {
               "from": "remote-B-100M",

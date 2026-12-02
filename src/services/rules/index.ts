@@ -9,6 +9,7 @@ import { checkMulticastSwitchPortConstraints } from './multicastSwitchPortRule';
 import { checkBABoundarySwitchConstraint } from './baBoundarySwitchRule';
 import { checkSwitchBoundaryCyclicDataRule } from './switchBoundaryCyclicDataRule';
 import { checkMXR121StationsLimit } from './mxr121StationsRule';
+import { checkMXRLocalFirmware } from './mxrLocalFirmwareRule';
 import { detectTopology } from '../../utils/autoLayout';
 import { getConnectionTable } from '../connectionTableLoader';
 import { nanoid } from 'nanoid';
@@ -901,6 +902,8 @@ export async function validateNetwork(
   if (mxr121StationsResult) {
     results.push(mxr121StationsResult);
   }
+
+  results.push(...checkMXRLocalFirmware(nodes));
 
   // DENY が1つでもあれば invalid
   const hasError = results.some((r) => r.status === 'DENY');

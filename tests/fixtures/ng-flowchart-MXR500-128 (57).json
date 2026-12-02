@@ -5,6 +5,7 @@
       "data": {
         "label": "MXR500-128",
         "modelName": "MXR500-128",
+        "firmwareVersion": 7,
         "deviceClass": "B",
         "speed": "1G",
         "imageUrl": "./devices/MXR500-128.bmp",

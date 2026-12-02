@@ -486,16 +486,21 @@ export default function DevicePalette({ onPick, onBulkAdd, onHoverChange, hasMas
                       <input
                         type="number"
                         min="1"
-                        max="1"
-                        value="1"
-                        disabled
+                        max={dev.id.startsWith('MXR') ? 100 : 1}
+                        value={dev.id.startsWith('MXR') ? (bulkCounts[dev.id] ?? '') : 1}
+                        placeholder="1"
+                        disabled={!dev.id.startsWith('MXR')}
+                        onChange={(e) => {
+                          const val = e.target.value === '' ? 1 : Math.max(1, Math.min(100, parseInt(e.target.value) || 1));
+                          setBulkCounts(prev => ({ ...prev, [dev.id]: val }));
+                        }}
                         onClick={(e) => e.stopPropagation()}
                         style={{ width: 50, padding: '2px 4px', fontSize: 11, border: '1px solid #ccc', borderRadius: 3, background: '#f5f5f5' }}
                       />
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          onBulkAdd?.(dev, 1);
+                          onBulkAdd?.(dev, dev.id.startsWith('MXR') ? (bulkCounts[dev.id] || 1) : 1);
                         }}
                         style={{ padding: '2px 8px', fontSize: 11, background: '#1976d2', color: 'white', border: 'none', borderRadius: 3, cursor: 'pointer' }}
                       >

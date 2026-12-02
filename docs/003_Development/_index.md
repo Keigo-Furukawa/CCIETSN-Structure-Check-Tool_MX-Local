@@ -79,6 +79,12 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
+MX-RのF/W境界と配置・保存操作だけを確認する場合:
+```bash
+npm run test:e2e -- --grep "MX-R"
+```
+5機種のマスタ局・ローカル局についてVer07でエラー、Ver08で正常となること、配置時のVer08、ローカル局の旧F/Wへの変更拒否、既存データのバージョン保持を検証します。従来のローカル局接続禁止を確認するMX-Rの`ng-... (57).json`は、マスタ局のF/Wを明示的にVer07に設定しています。
+
 ---
 
 ## テストケースの追加
