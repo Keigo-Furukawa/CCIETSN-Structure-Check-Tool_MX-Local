@@ -3,13 +3,6 @@
   "generatedAt": "2026-02-25T00:00:00Z",
   "masterDevice": "MXR300-32",
   "classification": "B_ONLY",
-  "topologyRestrictions": [
-    {
-      "topology": "RING",
-      "description": "MX-Rモデルはリング構成に対応していません",
-      "minFirmwareVersion": 2.0
-    }
-  ],
   "tables": {
     "1G": {
       "unicast": {

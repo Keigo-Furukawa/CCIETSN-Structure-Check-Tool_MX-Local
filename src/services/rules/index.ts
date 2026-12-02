@@ -707,9 +707,9 @@ export async function validateNetwork(
     };
   }
 
-  // MXコントローラでリング構成がある場合は即座にエラーを返す（スイッチのみのリングは除外）
+  // MX-Fでリング構成がある場合は即座にエラーを返す（スイッチのみのリングは除外）
   const hasNetworkLoop = hasLoop(nodes, edges);
-  if (masterDeviceId && (masterDeviceId.startsWith('MXR') || masterDeviceId.startsWith('MXF')) && hasNetworkLoop) {
+  if (masterDeviceId?.startsWith('MXF') && hasNetworkLoop) {
     const allLoops = findAllLoopEdges(nodes, edges);
     
     // NGのリングのエッジIDを収集（スイッチのみのリングは除外）
@@ -731,7 +731,7 @@ export async function validateNetwork(
         id: nanoid(),
         severity: 'error',
         status: 'DENY',
-        message: 'MXコントローラはリング構成に対応していません',
+        message: 'MX-Fはリング構成に対応していません',
         nodeIds: [masterNode.id],
         edgeIds: invalidLoopEdgeIds,
         details: 'スイッチのみで構成されたリングは使用可能です',

@@ -296,9 +296,9 @@
     },
     {
       "id": "test-050",
-      "name": "ng-flowchart-MXR300-16 (57)2.json",
-      "flowDataPath": "./ng-flowchart-MXR300-16 (57)2.json",
-      "expectedResult": "NG"
+      "name": "ok-flowchart-MXR300-16 (57)2.json",
+      "flowDataPath": "./ok-flowchart-MXR300-16 (57)2.json",
+      "expectedResult": "OK"
     },
     {
       "id": "test-051",
@@ -356,9 +356,9 @@
     },
     {
       "id": "test-060",
-      "name": "ng-flowchart-MXR300-32 (572).json",
-      "flowDataPath": "./ng-flowchart-MXR300-32 (572).json",
-      "expectedResult": "NG"
+      "name": "ok-flowchart-MXR300-32 (572).json",
+      "flowDataPath": "./ok-flowchart-MXR300-32 (572).json",
+      "expectedResult": "OK"
     },
     {
       "id": "test-061",
@@ -416,9 +416,9 @@
     },
     {
       "id": "test-070",
-      "name": "ng-flowchart-MXR300-64 (572).json",
-      "flowDataPath": "./ng-flowchart-MXR300-64 (572).json",
-      "expectedResult": "NG"
+      "name": "ok-flowchart-MXR300-64 (572).json",
+      "flowDataPath": "./ok-flowchart-MXR300-64 (572).json",
+      "expectedResult": "OK"
     },
     {
       "id": "test-071",
@@ -476,9 +476,9 @@
     },
     {
       "id": "test-080",
-      "name": "ng-flowchart-MXR500-128 (572).json",
-      "flowDataPath": "./ng-flowchart-MXR500-128 (572).json",
-      "expectedResult": "NG"
+      "name": "ok-flowchart-MXR500-128 (572).json",
+      "flowDataPath": "./ok-flowchart-MXR500-128 (572).json",
+      "expectedResult": "OK"
     },
     {
       "id": "test-081",
@@ -536,9 +536,9 @@
     },
     {
       "id": "test-090",
-      "name": "ng-flowchart-MXR500-256 (572).json",
-      "flowDataPath": "./ng-flowchart-MXR500-256 (572).json",
-      "expectedResult": "NG"
+      "name": "ok-flowchart-MXR500-256 (572).json",
+      "flowDataPath": "./ok-flowchart-MXR500-256 (572).json",
+      "expectedResult": "OK"
     },
     {
       "id": "test-091",
