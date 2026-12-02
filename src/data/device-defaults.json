@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-11-04T05:31:10.596Z",
-  "timestamp": 1793770270596,
+  "generatedAt": "2026-12-03T04:56:24.828Z",
+  "timestamp": 1796273784831,
   "master": {
     "description": "マスタ局",
     "count": 25,
@@ -610,7 +610,7 @@
   },
   "localRemote": {
     "description": "ローカル・リモート局",
-    "count": 65,
+    "count": 70,
     "devices": [
       {
         "deviceId": "RJ71GN11-T2",
@@ -755,6 +755,126 @@
         "cyclicDataBytes": 36,
         "category": "ネットワークインタフェースボード",
         "notes": "ネットワークインターフェースボード（光ケーブル）"
+      },
+      {
+        "deviceId": "MXR300-16",
+        "deviceName": "MXR300-16",
+        "defaultPortCount": 2,
+        "minPorts": 2,
+        "maxPorts": 2,
+        "defaultPortType": "ethernet",
+        "supportsOpticalPorts": false,
+        "defaultClass": "B",
+        "deviceClass": "B",
+        "speed": "1G",
+        "speedOptions": [
+          "100M",
+          "1G"
+        ],
+        "supportsMulticastFilter": true,
+        "isRingCapable": true,
+        "firmwareVersion": "08",
+        "protocolVersion": 2,
+        "cycleSetting": "BASIC",
+        "cyclicDataBytes": 36,
+        "category": "MXコントローラ",
+        "notes": "MXコントローラ MX-Rモデル"
+      },
+      {
+        "deviceId": "MXR300-32",
+        "deviceName": "MXR300-32",
+        "defaultPortCount": 2,
+        "minPorts": 2,
+        "maxPorts": 2,
+        "defaultPortType": "ethernet",
+        "supportsOpticalPorts": false,
+        "defaultClass": "B",
+        "deviceClass": "B",
+        "speed": "1G",
+        "speedOptions": [
+          "100M",
+          "1G"
+        ],
+        "supportsMulticastFilter": true,
+        "isRingCapable": true,
+        "firmwareVersion": "08",
+        "protocolVersion": 2,
+        "cycleSetting": "BASIC",
+        "cyclicDataBytes": 36,
+        "category": "MXコントローラ",
+        "notes": "MXコントローラ MX-Rモデル"
+      },
+      {
+        "deviceId": "MXR300-64",
+        "deviceName": "MXR300-64",
+        "defaultPortCount": 2,
+        "minPorts": 2,
+        "maxPorts": 2,
+        "defaultPortType": "ethernet",
+        "supportsOpticalPorts": false,
+        "defaultClass": "B",
+        "deviceClass": "B",
+        "speed": "1G",
+        "speedOptions": [
+          "100M",
+          "1G"
+        ],
+        "supportsMulticastFilter": true,
+        "isRingCapable": true,
+        "firmwareVersion": "08",
+        "protocolVersion": 2,
+        "cycleSetting": "BASIC",
+        "cyclicDataBytes": 36,
+        "category": "MXコントローラ",
+        "notes": "MXコントローラ MX-Rモデル"
+      },
+      {
+        "deviceId": "MXR500-128",
+        "deviceName": "MXR500-128",
+        "defaultPortCount": 2,
+        "minPorts": 2,
+        "maxPorts": 2,
+        "defaultPortType": "ethernet",
+        "supportsOpticalPorts": false,
+        "defaultClass": "B",
+        "deviceClass": "B",
+        "speed": "1G",
+        "speedOptions": [
+          "100M",
+          "1G"
+        ],
+        "supportsMulticastFilter": true,
+        "isRingCapable": true,
+        "firmwareVersion": "08",
+        "protocolVersion": 2,
+        "cycleSetting": "BASIC",
+        "cyclicDataBytes": 36,
+        "category": "MXコントローラ",
+        "notes": "MXコントローラ MX-Rモデル"
+      },
+      {
+        "deviceId": "MXR500-256",
+        "deviceName": "MXR500-256",
+        "defaultPortCount": 2,
+        "minPorts": 2,
+        "maxPorts": 2,
+        "defaultPortType": "ethernet",
+        "supportsOpticalPorts": false,
+        "defaultClass": "B",
+        "deviceClass": "B",
+        "speed": "1G",
+        "speedOptions": [
+          "100M",
+          "1G"
+        ],
+        "supportsMulticastFilter": true,
+        "isRingCapable": true,
+        "firmwareVersion": "08",
+        "protocolVersion": 2,
+        "cycleSetting": "BASIC",
+        "cyclicDataBytes": 36,
+        "category": "MXコントローラ",
+        "notes": "MXコントローラ MX-Rモデル"
       },
       {
         "deviceId": "MR-J5-G",
@@ -2266,7 +2386,7 @@
     ]
   },
   "summary": {
-    "totalDevices": 94,
+    "totalDevices": 99,
     "categorizedBy": "CSP DeviceTypeDetail with fallback to manual entry"
   }
 }
