@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    {
+      "id": "master",
+      "type": "deviceClass",
+      "position": {
+        "x": 100,
+        "y": 150
+      },
+      "data": {
+        "label": "MXF100-8-N32",
+        "modelName": "MXF100-8-N32",
+        "stationType": "master",
+        "firmwareVersion": 8,
+        "isMaster": true,
+        "stationNumber": 0,
+        "deviceClass": "B",
+        "speed": "1G",
+        "portCount": 2,
+        "protocolVersion": "2.0",
+        "supportsMulticastFilter": true,
+        "isRingCapable": false,
+        "maxStations": 254
+      }
+    },
+    {
+      "id": "local",
+      "type": "deviceClass",
+      "position": {
+        "x": 350,
+        "y": 150
+      },
+      "data": {
+        "label": "MR-J5-G",
+        "modelName": "MR-J5-G",
+        "stationType": "remote",
+        "firmwareVersion": 8,
+        "isMaster": false,
+        "stationNumber": 1,
+        "deviceClass": "B",
+        "speed": "1G",
+        "portCount": 2,
+        "protocolVersion": "2.0",
+        "supportsMulticastFilter": true,
+        "isRingCapable": false,
+        "maxStations": 254
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "link",
+      "source": "master",
+      "target": "local",
+      "sourceHandle": "port1_out",
+      "targetHandle": "port1_in"
+    }
+  ],
+  "communicationMode": "multicast",
+  "version": 1,
+  "updatedAt": "2026-12-03T00:00:00.000Z"
+}

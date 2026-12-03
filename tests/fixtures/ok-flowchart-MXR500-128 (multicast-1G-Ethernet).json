@@ -1,0 +1,60 @@
+{
+  "nodes": [
+    {
+      "id": "master",
+      "type": "deviceClass",
+      "position": {
+        "x": 100,
+        "y": 150
+      },
+      "data": {
+        "label": "MXR500-128",
+        "modelName": "MXR500-128",
+        "stationType": "master",
+        "firmwareVersion": 8,
+        "isMaster": true,
+        "stationNumber": 0,
+        "deviceClass": "B",
+        "speed": "1G",
+        "portCount": 2,
+        "protocolVersion": "2.0",
+        "supportsMulticastFilter": true,
+        "isRingCapable": false,
+        "maxStations": 254
+      }
+    },
+    {
+      "id": "local",
+      "type": "deviceClass",
+      "position": {
+        "x": 350,
+        "y": 150
+      },
+      "data": {
+        "label": "Ethernet機器",
+        "modelName": "Ethernet機器",
+        "speed": "1G",
+        "imageUrl": "./devices/ethernet-device.png",
+        "stationType": "ethernet-device",
+        "deviceTypeDetailNormalized": "ethernet-device",
+        "isMaster": false,
+        "portCount": 1,
+        "portType": "ethernet",
+        "supportsOpticalPorts": false,
+        "defaultPortType": "ethernet"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "link",
+      "source": "master",
+      "target": "local",
+      "sourceHandle": "port1_out",
+      "targetHandle": "port1_in"
+    }
+  ],
+  "communicationMode": "multicast",
+  "version": 1,
+  "updatedAt": "2026-12-03T00:00:00.000Z"
+}

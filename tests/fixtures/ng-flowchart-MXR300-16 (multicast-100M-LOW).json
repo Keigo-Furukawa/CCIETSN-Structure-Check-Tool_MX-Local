@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    {
+      "id": "master",
+      "type": "deviceClass",
+      "position": {
+        "x": 100,
+        "y": 150
+      },
+      "data": {
+        "label": "MXR300-16",
+        "modelName": "MXR300-16",
+        "stationType": "master",
+        "firmwareVersion": 8,
+        "isMaster": true,
+        "stationNumber": 0,
+        "deviceClass": "B",
+        "speed": "100M",
+        "portCount": 2,
+        "protocolVersion": "2.0",
+        "supportsMulticastFilter": true,
+        "isRingCapable": false,
+        "maxStations": 254
+      }
+    },
+    {
+      "id": "local",
+      "type": "deviceClass",
+      "position": {
+        "x": 350,
+        "y": 150
+      },
+      "data": {
+        "label": "RJ71GN11-T2",
+        "modelName": "RJ71GN11-T2",
+        "stationType": "local",
+        "firmwareVersion": 30,
+        "isMaster": false,
+        "stationNumber": 1,
+        "deviceClass": "B",
+        "speed": "100M",
+        "portCount": 2,
+        "protocolVersion": "2.0",
+        "supportsMulticastFilter": true,
+        "isRingCapable": false,
+        "maxStations": 254,
+        "cycleSetting": "LOW"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "link",
+      "source": "master",
+      "target": "local",
+      "sourceHandle": "port1_out",
+      "targetHandle": "port1_in"
+    }
+  ],
+  "communicationMode": "multicast",
+  "version": 1,
+  "updatedAt": "2026-12-03T00:00:00.000Z"
+}
