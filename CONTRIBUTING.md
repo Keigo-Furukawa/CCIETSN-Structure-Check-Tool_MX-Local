@@ -27,20 +27,13 @@ Use the following process when submitting a pull request.
 
 Pull Requestを作成する場合は、以下の流れを基本としてください。
 
-1. Create an issue, or check whether a related issue already exists. / Issueを作成する、または関連Issueがあるか確認する
-2. Create a branch with a name that describes the change. / 変更内容が分かる名前でブランチを作成する
+1. Create an issue when needed, or check whether a related issue already exists. / 必要に応じてIssueを作成する、または関連Issueがあるか確認する
+2. Fork the repository to make your changes. / 変更を加えるためにリポジトリをForkする
 3. Implement the change with a focused scope. / 変更範囲を絞って実装する
 4. Update tests and documentation when needed. / 必要に応じてテストやドキュメントを更新する
 5. Run the checks that are relevant to your change. / 変更内容に応じて必要な確認を実行する
 6. Add a Signed-off-by line to each commit. / 各commitにSigned-off-by行を追加する
 7. Open a pull request with a clear summary, change details, and validation results. / 概要、変更内容、確認結果を記載してPull Requestを作成する
-
-Example branch names / ブランチ名の例:
-
-- `fix/validation-message`
-- `docs/readme-update`
-- `feat/device-defaults`
-- `test/add-fixtures`
 
 ## Developer Certificate of Origin / 開発者原産地証明（DCO）
 
